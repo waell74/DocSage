@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Chatbot</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo">📄 DocSage</div>
+  <nav class="nav-links">
+    <a href="/" class="active">Chat</a>
+    <a href="/upload-page">Upload</a>
+  </nav>
+</header>
+
+<main class="page" style="padding-bottom:0; height:calc(100vh - 56px);">
+  <div class="chat-layout">
+
+    <!-- Sidebar: document selector -->
+    <aside class="sidebar card" style="padding:1rem; overflow:hidden;">
+      <div class="sidebar-label">Search in</div>
+      <div class="doc-select-list" id="docSelectList">
+        <div class="doc-select-item selected" data-id="all">
+          🗂 All documents
+        </div>
+      </div>
+      <div style="margin-top:auto; padding-top:0.75rem; border-top:1px solid var(--border);">
+        <a href="/upload-page" class="btn btn-ghost" style="width:100%; justify-content:center; font-size:0.8rem;">
+          + Upload document
+        </a>
+      </div>
+    </aside>
+
+    <!-- Chat main -->
+    <section class="chat-main">
+      <div class="messages" id="messages">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">💬</div>
+          <strong>Ask anything about your documents</strong>
+          <p style="margin-top:0.5rem;">Upload a document first, then ask questions here.</p>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <textarea
+          id="questionInput"
+          placeholder="Ask a question about your documents…"
+          rows="1"
+        ></textarea>
+        <button class="btn btn-primary" id="sendBtn">Send</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="/static/js/chat.js"></script>
+</body>
+</html>

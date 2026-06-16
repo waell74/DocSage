@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: rag-chatbot-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=phi3:mini
+      - EMBEDDING_MODEL_NAME=all-MiniLM-L6-v2
+      - CHROMA_COLLECTION_NAME=documents
+      - CHUNK_SIZE=500
+      - CHUNK_OVERLAP=100
+      - RETRIEVAL_TOP_K=3
+      - MAX_UPLOAD_SIZE_MB=20
+    volumes:
+      - rag_uploads:/app/app/data/uploads
+      - rag_chroma:/app/app/data/chroma_db
+    restart: on-failure:3
+    deploy:
+      resources:
+        limits:
+          memory: 3g
+
+volumes:
+  rag_uploads:
+  rag_chroma:

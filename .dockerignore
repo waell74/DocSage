@@ -1,0 +1,20 @@
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Virtual environment (never copy into Docker)
+backend/venv/
+
+# Environment files
+backend/.env
+.env
+
+# Data directories (mounted as volumes)
+backend/app/data/uploads/*
+backend/app/data/chroma_db/*
+
+# Dev artifacts
+*.egg-info/
+.pytest_cache/
+*.log

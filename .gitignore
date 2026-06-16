@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+backend/venv/
+
+# Environment variables (never commit real secrets)
+.env
+backend/.env
+
+# Data directories (user data, not source code)
+backend/app/data/uploads/*
+backend/app/data/chroma_db/*
+
+# Keep the .gitkeep files that mark these directories
+!backend/app/data/uploads/.gitkeep
+!backend/app/data/chroma_db/.gitkeep
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
