@@ -17,7 +17,7 @@ setup_logging()
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="Document RAG Chatbot",
+    title="Document DocSage",
     description="A local, document-grounded chatbot using RAG, Chroma, and a local LLM.",
     version="0.1.0",
 )
